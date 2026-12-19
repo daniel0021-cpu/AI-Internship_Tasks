@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI FAQ Chatbot</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .chat-container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #3155c6;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+        }
+
+        .chat-box {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            min-height: 180px;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .user {
+            background: #dce7ff;
+        }
+
+        .bot {
+            background: #e2f7e9;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #3155c6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #203fa3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <h1>AI FAQ Chatbot</h1>
+
+        <p class="subtitle">
+            Ask me anything about Artificial Intelligence!
+        </p>
+
+        <div class="chat-box">
+
+            {% if user_question %}
+                <div class="message user">
+                    <strong>You:</strong> {{ user_question }}
+                </div>
+            {% endif %}
+
+            {% if answer %}
+                <div class="message bot">
+                    <strong>Chatbot:</strong> {{ answer }}
+                </div>
+            {% else %}
+                <div class="message bot">
+                    Hello! I'm your AI FAQ assistant.
+                    Ask me a question to get started.
+                </div>
+            {% endif %}
+
+        </div>
+
+        <form action="/chat" method="POST">
+
+            <input
+                type="text"
+                name="question"
+                placeholder="Ask your question here..."
+                required
+            >
+
+            <button type="submit">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
