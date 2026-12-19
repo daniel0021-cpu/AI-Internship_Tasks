@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Translation Tool</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px #00000010;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+        }
+
+        p {
+            text-align: center;
+            color: #64748b;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            min-height: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Language Translator</h1>
+    <p>Translate text between different languages.</p>
+
+    <form method="POST" action="/translate">
+
+        <label>Enter your text:</label>
+        <textarea name="text"
+            placeholder="Type something to translate..."
+            required></textarea>
+
+        <label>Source Language:</label>
+        <select name="source">
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+        </select>
+
+        <label>Target Language:</label>
+        <select name="target">
+            <option value="fr">French</option>
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="de">German</option>
+            <option value="yo">Yoruba</option>
+        </select>
+
+        <button type="submit">Translate Text</button>
+
+    </form>
+
+    <div class="result">
+    <h3>Translation Result</h3>
+
+    <p>
+        <span id="translationResult">
+            {{ translated_text or "Your translation will appear here." }}
+        </span>
+    </p>
+
+    <button type="button" onclick="copyTranslation()">
+        Copy Translation
+    </button>
+</div>
+
+</div>
+
+<script>
+function copyTranslation() {
+
+    const text = document.getElementById(
+        "translationResult"
+    ).textContent.trim();
+
+    navigator.clipboard.writeText(text)
+        .then(() => {
+            alert("Translation copied successfully!");
+        })
+        .catch(() => {
+            alert("Unable to copy translation.");
+        });
+}
+</script>
+</body>
+</html>
+
